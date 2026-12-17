@@ -21,7 +21,6 @@ The site is built with [Astro](https://astro.build) as fully static pages, with 
 | `bun run format:check` | Report files that Prettier would change, without writing them |
 | `bun run lint` | Lint TypeScript and Astro files with ESLint |
 | `bun run test` | Run the Vitest unit tests (`src/**/*.test.ts`) once |
-| `bun run deploy` | Build and publish the site by hand; normally a push to `main` does it (see [Deployment](#deployment)) |
 
 ## Project structure
 
@@ -35,7 +34,7 @@ The site is built with [Astro](https://astro.build) as fully static pages, with 
 | `src/assets/` | Game, team and asset images, resized and optimized at build time, and the SVG icons |
 | `src/scripts/` | Client scripts |
 | `src/lib/` | Image sizes, dates, text and game helpers |
-| `public/` | Files served as they are: logo, social icons, videos, favicon, `robots.txt` and `CNAME` |
+| `public/` | Files served as they are: logo, social icons, videos, favicon and `robots.txt` |
 
 ## Adding a game
 
@@ -47,26 +46,23 @@ Whether a game is shown as "Released" or "Coming soon" is decided when the site 
 
 ## Deployment
 
-GitHub Pages serves the `gh-pages` branch with the custom domain `www.yuukogames.com`.
+GitHub Pages publishes the site from GitHub Actions (Settings > Pages > Source: GitHub Actions), with the custom domain `www.yuukogames.com` set in those settings.
 
-Every push to `main` deploys the site: the [Deploy workflow](.github/workflows/deploy.yml) checks the code, builds it, publishes `dist/` to `gh-pages` and waits until the site is live. If a check fails, nothing is published and the site stays as it was. Pull requests run the same checks without publishing.
+Every push to `main` deploys the site: the [Deploy workflow](.github/workflows/deploy.yml) checks the code, builds it, uploads `dist/` and publishes it with [`actions/deploy-pages`](https://github.com/actions/deploy-pages), which waits until the site is live. If a check fails, nothing is published and the site stays as it was. Pull requests run the same checks without publishing.
 
-To deploy again without changes, use GitHub > Actions > Deploy > Run workflow. To deploy from your computer, run `bun install && bun run deploy` from an up-to-date `main`.
-
-`dist/` is published with the [`gh-pages`](https://github.com/tschaub/gh-pages) package. Dotfiles are included, so `CNAME` (custom domain) and `.nojekyll` (needed for the `_astro/` folder) reach the branch. Each deploy adds a commit, so earlier builds stay in the branch history.
+To deploy again without changes, use GitHub > Actions > Deploy > Run workflow. The `github-pages` environment only accepts deployments from `main`.
 
 ### Rollback
 
 Revert the change on `main` (GitHub > the pull request > Revert). That push deploys the previous version.
 
-To go back to the last Angular build, from before the migration to Astro:
+The last Angular build, from before the migration to Astro, is kept in the `angular-site` tag. To serve it again:
 
-> [!WARNING]
-> This force-pushes and overwrites the `gh-pages` branch. The next push to `main` publishes Astro again.
+1. Push it to a branch: `git push origin angular-site:refs/heads/gh-pages`
+2. In Settings > Environments > `github-pages`, add `gh-pages` to the allowed branches.
+3. In Settings > Pages, set the source to "Deploy from a branch", `gh-pages`, `/ (root)`.
 
-```sh
-git push origin eaaafa19c0ac3ecb47e5eddd495824b9aac922b4:gh-pages --force
-```
+To go back to Astro, set the source to GitHub Actions again, run the Deploy workflow and delete the `gh-pages` branch.
 
 ## Contributing
 
