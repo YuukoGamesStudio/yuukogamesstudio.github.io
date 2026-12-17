@@ -1,0 +1,30 @@
+---
+interface Props {
+  phrases: string[];
+  /** Shown until it starts and while it is stopped. */
+  fallback: string;
+}
+
+const { phrases, fallback } = Astro.props;
+---
+
+<typed-text data-phrases={JSON.stringify(phrases)} data-fallback={fallback}>
+  {fallback}
+</typed-text>
+
+<script>
+  import '../scripts/typed-text';
+</script>
+
+<style lang="scss">
+  typed-text[data-typing]::after {
+    content: '|';
+    animation: blink 0.7s infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>

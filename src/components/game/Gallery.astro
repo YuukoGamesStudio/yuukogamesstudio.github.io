@@ -1,0 +1,53 @@
+---
+import 'photoswipe/style.css';
+import Img from '../ui/Img.astro';
+import type { Game } from '../../lib/games';
+
+interface Props {
+  screenshots: Game['data']['screenshots'];
+}
+
+const { screenshots } = Astro.props;
+---
+
+<photo-gallery class="gallery">
+  {screenshots.map(({ image, alt }) => (
+    <a
+      href={image.src}
+      class="item"
+      data-gallery-item
+      data-pswp-width={image.width}
+      data-pswp-height={image.height}
+      target="_blank"
+      aria-label={alt || 'Open the image'}
+    >
+      <Img src={image} alt={alt} variant="gallery" class="screenshot" />
+    </a>
+  ))}
+</photo-gallery>
+
+<script>
+  import '../../scripts/photo-gallery';
+</script>
+
+<style lang="scss">
+  .gallery {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+
+  .screenshot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    transition: transform 0.2s ease-in-out;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+</style>

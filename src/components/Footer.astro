@@ -1,0 +1,49 @@
+---
+import IconLink from './ui/IconLink.astro';
+import { SITE } from '../data/site';
+import { SOCIALS } from '../data/socials';
+---
+
+<footer class="footer">
+  <div>
+    <a href="/" aria-label="Go to home">
+      <img src={SITE.image} class="logo" width="707" height="262" draggable="false" alt={`${SITE.studio} logo`} />
+    </a>
+    <br />
+    <span>
+      {`© ${new Date().getFullYear()} ${SITE.studio}`}
+      <br />
+      All Rights Reserved
+    </span>
+  </div>
+
+  <div class="socials">
+    {SOCIALS.map(({ text, icon, url }) => (
+      <IconLink href={url} icon={icon} text={text} />
+    ))}
+  </div>
+</footer>
+
+<style lang="scss">
+  .footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20vw;
+    text-align: center;
+    padding: 60px 0;
+    background-color: var(--footer-color);
+  }
+
+  .logo {
+    width: auto;
+    height: 10vw;
+    max-height: 4rem;
+  }
+
+  .socials {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+</style>

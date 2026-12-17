@@ -1,0 +1,26 @@
+:root {
+  --brand-color: #bc2e18;
+  --brand-color-secondary: #922413;
+  --background-color: #0f1112;
+  --footer-color: #171a1c;
+  --footer-height: 284px;
+  --page-margin: max(10px, calc((100% - 500px) / 4));
+}
+
+html,
+body {
+  margin: 0;
+  background-color: black;
+  color: white;
+  font-family: 'Mulish', sans-serif;
+}
+
+.page-container {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 120px var(--page-margin) 0;
+}
+
+.link {
+  color: white;
+}
