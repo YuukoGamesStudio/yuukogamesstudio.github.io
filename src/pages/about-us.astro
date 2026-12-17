@@ -1,0 +1,67 @@
+---
+import Img from '../components/ui/Img.astro';
+import { SITE } from '../data/site';
+import { MEMBERS, PETS } from '../data/team';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const people = new Intl.ListFormat('en').format(MEMBERS.map(({ name, job }) => `${name} (${job})`));
+---
+
+<BaseLayout title="Our Team" description={`The team behind ${SITE.studio}: ${people}.`}>
+  <div class="page-container">
+    <h1>OUR TEAM</h1>
+    {[MEMBERS, PETS].map((group) => (
+      <div class="grid">
+        {group.map(({ name, job, picture }) => (
+          <div class="member">
+            <Img src={picture} alt="" variant="portrait" class="picture" priority />
+            <p class="name">{name}</p>
+            <p class="job">{job}</p>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</BaseLayout>
+
+<style lang="scss">
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+
+    @media (max-width: 1000px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .member {
+    position: relative;
+    padding: 1rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    aspect-ratio: 1;
+    background-color: black;
+    text-shadow: 2px 2px 2px black;
+  }
+
+  .picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .name,
+  .job {
+    position: relative;
+    margin: 0;
+  }
+
+  .name {
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+</style>

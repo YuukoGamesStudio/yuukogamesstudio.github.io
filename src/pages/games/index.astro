@@ -1,0 +1,49 @@
+---
+import GameCard from '../../components/game/GameCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import { getGames } from '../../lib/games';
+
+const games = await getGames();
+const names = new Intl.ListFormat('en').format(games.map((game) => game.data.name));
+---
+
+<BaseLayout title="Games" description={`Games made by ${SITE.studio}: ${names}.`} oneScreen>
+  <div class="page-container">
+    <div class="games" style={`--count: ${games.length}`}>
+      <h1 class="title">GAMES</h1>
+      {games.map((game) => (
+        <GameCard game={game} />
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style lang="scss">
+  // Every game fits on the screen at once: the card height comes from the space left by the header, the title and the footer.
+  .games {
+    --columns: 2;
+    --gap: 12px;
+    --taken: calc(184px + var(--footer-height));
+    --rows: round(up, calc(var(--count) / var(--columns)), 1);
+    --card-height: max(100px, calc((100dvh - var(--taken)) / var(--rows) - var(--gap)));
+
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    gap: var(--gap);
+    width: min(100%, calc(var(--card-height) * 21 / 9 * var(--columns) + var(--gap) * (var(--columns) - 1)));
+    margin: 0 auto 24px;
+
+    // On a phone the footer stays below the first screen.
+    @media screen and (max-width: 768px) {
+      --columns: 1;
+      --taken: 184px;
+      --card-height: max(80px, calc((100dvh - var(--taken)) / var(--rows) - var(--gap)));
+    }
+  }
+
+  .title {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+</style>
