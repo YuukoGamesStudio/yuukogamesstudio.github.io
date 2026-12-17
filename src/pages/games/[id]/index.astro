@@ -1,0 +1,160 @@
+---
+import OpenIcon from '../../../assets/icons/open.svg';
+import Gallery from '../../../components/game/Gallery.astro';
+import TrailerEmbed from '../../../components/game/TrailerEmbed.astro';
+import Img from '../../../components/ui/Img.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { backgroundImage } from '../../../lib/assets';
+import { formatMonth, isReleased } from '../../../lib/dates';
+import { getGamePaths, type Game } from '../../../lib/games';
+import { summarize } from '../../../lib/text';
+
+export const getStaticPaths = getGamePaths;
+
+interface Props {
+  game: Game;
+}
+
+const { id, data: game } = Astro.props.game;
+const background = await backgroundImage(game.background);
+---
+
+<BaseLayout title={game.name} description={summarize(game.description)} image={game.cover.src}>
+  <div
+    class:list={['page-container', 'game', { 'has-trailer': game.trailerEmbed }]}
+    style={`background-image: ${background}`}
+  >
+    <div class="header">
+      <Img src={game.logo} alt={`${game.name} logo`} variant="logo" class="logo" priority />
+      <div class="links">
+        <a href={game.url} target="_blank" class="button" aria-label={`Play ${game.name} now`}>
+          PLAY NOW
+          <OpenIcon />
+        </a>
+        <a href={`/games/${id}/presskit`} class="button secondary" aria-label={`Visit ${game.name} presskit`}>
+          PRESSKIT
+        </a>
+      </div>
+    </div>
+
+    <p class="description" set:html={game.description.join('<br><br>')} />
+
+    <p class="fact">
+      <b>Genre:</b> {game.genre}
+    </p>
+    <p class="fact">
+      <b>Platforms:</b> {game.platforms.join(', ')}
+    </p>
+    <p class="fact">
+      <b>Controls:</b> {game.controls.join(', ')}
+    </p>
+    {game.pegi && (
+      <p class="fact">
+        <b>Minimum recommended age:</b> {game.pegi}
+      </p>
+    )}
+    <p class="fact release">
+      <b>Release Date:</b> {formatMonth(game.releaseDate)} ({isReleased(game.releaseDate) ? 'Released' : 'Coming soon'})
+    </p>
+
+    <h2 class="subtitle">Images</h2>
+    <Gallery screenshots={game.screenshots} />
+    {game.screenshotsNote && <p class="note">{game.screenshotsNote}</p>}
+
+    {game.trailerEmbed && (
+      <>
+        <h2 class="subtitle">Teaser Trailer</h2>
+        <div class="trailer">
+          <TrailerEmbed src={game.trailerEmbed} title={`${game.name} trailer`} />
+        </div>
+      </>
+    )}
+  </div>
+</BaseLayout>
+
+<style lang="scss">
+  .game {
+    background-attachment: fixed;
+    background-size: cover;
+    padding-bottom: 10rem;
+
+    &.has-trailer {
+      padding-bottom: 5rem;
+    }
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    margin-bottom: 2rem;
+  }
+
+  .logo {
+    width: 50vw;
+    max-width: 500px;
+    min-width: 0;
+    height: auto;
+    object-fit: contain;
+    object-position: left;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-grow: 1.5;
+    padding: 0 1rem;
+    border-radius: 1rem;
+    background-color: var(--brand-color);
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+      filter: contrast(120%);
+    }
+
+    &.secondary {
+      flex-grow: 1;
+      background-color: var(--brand-color-secondary);
+      font-size: 1rem;
+      font-weight: normal;
+    }
+  }
+
+  .description {
+    margin: 1rem 0 2rem;
+    line-height: 1.5rem;
+  }
+
+  .fact {
+    margin: 1rem 0 0;
+    line-height: 1.5rem;
+  }
+
+  .release {
+    margin-top: 2rem;
+  }
+
+  .subtitle {
+    margin-top: 4rem;
+  }
+
+  .note {
+    color: rgba(255, 255, 255, 0.548);
+  }
+
+  .trailer :global(.video) {
+    border-radius: 12px;
+  }
+</style>

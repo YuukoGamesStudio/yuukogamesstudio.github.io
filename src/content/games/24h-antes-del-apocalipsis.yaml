@@ -1,0 +1,23 @@
+order: 3
+name: '24h Antes del Apocalipsis'
+url: https://yuukogames.itch.io/24h-antes-del-apocalipsis
+genre: 'Choices Matter & Text Adventure'
+releaseDate: 2025-09-10
+pegi: '16'
+platforms: [Itch.io]
+controls: [Mouse, Mobile]
+description:
+  - 'A short story where choices matter written in Spanish.'
+  - 'Una madre muerta, un secreto familiar y un reloj que nunca se detiene. Elige tu camino y descubre cuál de los <strong>4 finales</strong> marcará el destino de Daniel y Adrián.<br>Tienes solo <strong>un día</strong> para cambiarlo todo.'
+cover: ../../assets/games/24h-antes-del-apocalipsis/miniatura.webp
+logo: ../../assets/games/24h-antes-del-apocalipsis/logo.webp
+background: ../../assets/games/24h-antes-del-apocalipsis/background.webp
+screenshots:
+  - image: ../../assets/games/24h-antes-del-apocalipsis/screenshots/daniel.webp
+    alt: ''
+  - image: ../../assets/games/24h-antes-del-apocalipsis/screenshots/escena.webp
+    alt: ''
+  - image: ../../assets/games/24h-antes-del-apocalipsis/screenshots/madre.webp
+    alt: 'Sara, la nadre'
+screenshotsNote: '*Images generated with artificial intelligence just to illustrate the novel.'
+trailer: /assets/videos/24h-trailer.mp4

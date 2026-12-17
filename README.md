@@ -1,50 +1,78 @@
 # Yuuko Games Webpage
 
-Welcome to the Yuuko Games Webpage project! This project aims to create a modern and engaging website for our game studio. The website will showcase our studio's portfolio, team members, latest projects, and provide a platform for our community to connect and engage.
+This is the source code for the website of our game studio, [www.yuukogames.com](https://www.yuukogames.com). It shows our games (each one with its own page and presskit), our assets, the team and how to contact us.
 
-## Table of Contents
+The site is built with [Astro](https://astro.build) as fully static pages, with SCSS styles and a few small client scripts (home video, typed text, game trailers and the gallery lightbox).
 
-- [Project Description](#project-description)
-- [Features](#features)
-- [Getting Started](#getting-started)
-- [Contributing](#contributing)
-- [License](#license)
+## Requirements
 
-## Project Description
+- [Node.js](https://nodejs.org) 24 (see `.nvmrc`)
+- [Bun](https://bun.sh)
 
-The Yuuko Games Webpage project is a web development endeavor to create a visually appealing and informative online presence for our game studio. It will serve as a platform to showcase our studio's past projects, team members, news and updates, as well as interact with our community through a blog and social media integration.
+## Commands
 
-## Features
+| Command | Description |
+|---|---|
+| `bun install` | Install dependencies |
+| `bun run dev` | Start the dev server at http://localhost:4321 |
+| `bun run build` | Type-check with `astro check` and build the static site into `dist/` |
+| `bun run preview` | Serve `dist/` at http://localhost:4321 to test the production build |
+| `bun run format` | Format the repo with Prettier |
+| `bun run format:check` | Report files that Prettier would change, without writing them |
+| `bun run lint` | Lint TypeScript and Astro files with ESLint |
+| `bun run test` | Run the Vitest unit tests (`src/**/*.test.ts`) once |
+| `bun run deploy` | Build and publish the site by hand; normally a push to `main` does it (see [Deployment](#deployment)) |
 
-The website will include the following key features:
+## Project structure
 
-1. **Home:** The captivating landing page will welcome visitors to the Yuuko Games Studio website. It will showcase a visually stunning presentation of the studio's brand, highlight the latest and most popular games, and provide an enticing introduction to the world of Yuuko Games.
+| Path | Contents |
+|---|---|
+| `src/pages/` | One page per route: `/`, `/games`, `/games/<id>`, `/games/<id>/presskit`, `/assets`, `/about-us`, `/contact` and the 404 |
+| `src/layouts/` | HTML head, header and footer shared by every page |
+| `src/components/` | Reusable components (game card, gallery, images, links) |
+| `src/content/games/` | One YAML file per game, loaded as a content collection (schema in `src/content.config.ts`) |
+| `src/data/` | Site metadata, home texts, team, assets, socials and redirects, as plain TypeScript |
+| `src/assets/` | Game, team and asset images, resized and optimized at build time, and the SVG icons |
+| `src/scripts/` | Client scripts |
+| `src/lib/` | Image sizes, dates, text and game helpers |
+| `public/` | Files served as they are: logo, social icons, videos, favicon, `robots.txt` and `CNAME` |
 
-2. **About:** The "About" section will offer visitors a comprehensive overview of Yuuko Games Studio. It will describe the studio's mission, values, and unique approach to game development. Additionally, it will introduce the talented individuals behind the scenes, showcasing the team members, their roles, and their contributions to the studio's success.
+## Adding a game
 
-3. **Games:** The "Games" section will serve as a showcase for Yuuko Games Studio's portfolio. Each game will have its own dedicated page featuring detailed information, captivating screenshots, engaging gameplay videos, and user reviews. Visitors will have the opportunity to explore the diverse range of games developed by Yuuko Games Studio and learn more about their unique features and gameplay experiences.
+1. Add the `.webp` cover (21:9), logo, background and screenshots under `src/assets/games/<id>/`, and the trailer, if there is one, under `public/assets/videos/` (H.264, because HEVC does not play in every browser).
+2. Add `src/content/games/<id>.yaml` (the file name is the URL id) with image paths relative to it (`../../assets/games/<id>/...`). `order` sets the position in the list, and the first game is the featured one on the home page.
+3. If a game changes its id, add the old one to `src/data/redirects.ts` so that old links still work.
 
-4. **Presskit:** The "Presskit" section will cater to journalists, reviewers, and media professionals who are interested in covering Yuuko Games Studio's games. It will provide an organized collection of essential assets such as high-resolution images, logos, trailers, gameplay footage, press releases, and background information about the studio. This section will simplify the process of accessing and utilizing press materials, enabling efficient coverage of Yuuko Games Studio's games.
+Whether a game is shown as "Released" or "Coming soon" is decided when the site is built, so deploy again on release day.
 
-5. **Contact:** The "Contact" section will offer a convenient way for visitors to get in touch with Yuuko Games Studio. It will provide contact information, including an email address, phone number, and physical address if applicable. Additionally, a user-friendly contact form will be available for inquiries, partnership proposals, media requests, and general communication. This section will facilitate seamless communication between Yuuko Games Studio and its audience.
+## Deployment
 
-## Getting Started
+GitHub Pages serves the `gh-pages` branch with the custom domain `www.yuukogames.com`.
 
-To get started with the Yuuko Games Webpage project, follow these steps:
+Every push to `main` deploys the site: the [Deploy workflow](.github/workflows/deploy.yml) checks the code, builds it, publishes `dist/` to `gh-pages` and waits until the site is live. If a check fails, nothing is published and the site stays as it was. Pull requests run the same checks without publishing.
 
-1. Clone the repository: `git clone https://github.com/YuukoGamesStudio/yuukogamesstudio.github.io.git`
-2. Install the necessary dependencies by running `npm install`.
-3. Test the website locally using `npm run start` and make any necessary adjustments.
-4. Deploy the website to a hosting service of our choice (contact first @AleixFerre).
+To deploy again without changes, use GitHub > Actions > Deploy > Run workflow. To deploy from your computer, run `bun install && bun run deploy` from an up-to-date `main`.
+
+`dist/` is published with the [`gh-pages`](https://github.com/tschaub/gh-pages) package. Dotfiles are included, so `CNAME` (custom domain) and `.nojekyll` (needed for the `_astro/` folder) reach the branch. Each deploy adds a commit, so earlier builds stay in the branch history.
+
+### Rollback
+
+Revert the change on `main` (GitHub > the pull request > Revert). That push deploys the previous version.
+
+To go back to the last Angular build, from before the migration to Astro:
+
+> [!WARNING]
+> This force-pushes and overwrites the `gh-pages` branch. The next push to `main` publishes Astro again.
+
+```sh
+git push origin eaaafa19c0ac3ecb47e5eddd495824b9aac922b4:gh-pages --force
+```
 
 ## Contributing
 
-Contributions to the Yuuko Games Webpage project are welcome! If you'd like to contribute, please follow these guidelines:
-
-1. Fork the repository and create a new branch.
-2. Make our changes, ensuring that the code follows the project's coding style and conventions.
-3. Test our changes thoroughly.
-4. Submit a pull request, describing the changes you have made and explaining why they should be merged.
+1. Create a branch from `main` (or fork the repository).
+2. Make your changes and check them with `bun run format`, `bun run lint`, `bun run test` and `bun run build`.
+3. Open a pull request that describes the changes and how to test them.
 
 ## License
 

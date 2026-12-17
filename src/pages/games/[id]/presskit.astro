@@ -1,0 +1,149 @@
+---
+import TrailerEmbed from '../../../components/game/TrailerEmbed.astro';
+import IconLink from '../../../components/ui/IconLink.astro';
+import { SITE } from '../../../data/site';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { formatDay } from '../../../lib/dates';
+import { getGamePaths, type Game } from '../../../lib/games';
+import { summarize } from '../../../lib/text';
+
+export const getStaticPaths = getGamePaths;
+
+interface Props {
+  game: Game;
+}
+
+const { id, data: game } = Astro.props.game;
+
+const facts = [
+  ['Genre', game.genre],
+  ['Platforms', game.platforms.join(', ')],
+  ['Controls', game.controls.join(', ')],
+  ['PEGI', game.pegi],
+  ['Developer', SITE.studio],
+  ['Publisher', SITE.studio],
+  ['Production', SITE.studio],
+  ['Release Date', formatDay(game.releaseDate)],
+].filter(([, value]) => value);
+
+// Press downloads these, so they are served as they are, without resizing.
+const sections = [
+  { title: 'Screenshots', images: game.screenshots },
+  {
+    title: 'Logos & Art',
+    images: [
+      { image: game.logo, alt: `${game.name} logo` },
+      { image: game.cover, alt: `${game.name} cover` },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${game.name} Presskit`} description={summarize(game.description)} image={game.cover.src}>
+  <div class="page-container">
+    <h1>PRESSKIT</h1>
+    <img
+      src={game.cover.src}
+      width={game.cover.width}
+      height={game.cover.height}
+      class="image"
+      alt={`${game.name} cover`}
+      fetchpriority="high"
+    />
+
+    <div class="columns">
+      <div>
+        <h2>Facts sheet</h2>
+        {facts.map(([name, value]) => (
+          <p>
+            <b>{name}:</b> {value}
+          </p>
+        ))}
+      </div>
+      <div class="description">
+        <h2>Description</h2>
+        <div set:html={game.description.join('<br><br>')} />
+      </div>
+    </div>
+
+    {game.trailerEmbed && (
+      <>
+        <div class="separator" />
+        <h2>Videos</h2>
+        <TrailerEmbed src={game.trailerEmbed} title={`${game.name} trailer`} />
+      </>
+    )}
+
+    {sections.map(({ title, images }) => (
+      <>
+        <div class="separator" />
+        <h2>{title}</h2>
+        {images.map(({ image, alt }) => (
+          <img src={image.src} width={image.width} height={image.height} class="image" alt={alt} loading="lazy" />
+        ))}
+      </>
+    ))}
+
+    <div class="separator"></div>
+    <h2>External Links</h2>
+    <div class="external-links">
+      <IconLink href={game.url} icon="/assets/img/socials/itch-io.svg" text="Itch.io" />
+      <IconLink href={`${SITE.url}/games/${id}`} icon="/assets/img/socials/website.svg" text="Website" />
+    </div>
+
+    <div class="separator"></div>
+    <h2>Contact</h2>
+    <p class="contact">
+      For further contact about the game, you can{' '}
+      <a href="/contact" class="link">
+        contact us
+      </a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style lang="scss">
+  .image {
+    width: 100%;
+    height: auto;
+  }
+
+  .columns {
+    display: flex;
+    gap: 32px;
+
+    @media (max-width: 600px) {
+      flex-direction: column;
+    }
+  }
+
+  .description {
+    max-width: 70%;
+
+    @media (max-width: 600px) {
+      max-width: 100%;
+    }
+  }
+
+  .separator {
+    width: 100%;
+    height: 1px;
+    background-color: white;
+    margin-top: 1rem;
+  }
+
+  .external-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .link {
+    font-weight: bold;
+  }
+
+  .contact {
+    margin-bottom: 3rem;
+  }
+</style>

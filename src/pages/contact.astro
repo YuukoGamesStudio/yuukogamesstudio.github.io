@@ -1,0 +1,54 @@
+---
+import IconLink from '../components/ui/IconLink.astro';
+import { SITE } from '../data/site';
+import { SOCIALS } from '../data/socials';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Contact ${SITE.studio}: send us an email or follow us on socials. We welcome any suggestions, doubts or inquiries.`}
+>
+  <div class="page-container">
+    <h1>CONTACT US</h1>
+    <p>
+      At Yuuko Games, we greatly value your input, questions, and ideas. We welcome any suggestions, doubts, or
+      inquiries you may have. While we may not be able to respond to every message due to time constraints, we genuinely
+      appreciate receiving them.
+    </p>
+
+    <div class="columns">
+      <div class="socials">
+        <h2>Follow us on socials</h2>
+        {SOCIALS.map(({ text, icon, url }) => (
+          <IconLink href={url} icon={icon} text={text} />
+        ))}
+      </div>
+
+      <div>
+        <h2>Send us an email</h2>
+        <a href={`mailto:${SITE.email}`} class="link">
+          {SITE.email}
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style lang="scss">
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .socials {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .link:hover {
+    color: var(--brand-color);
+  }
+</style>

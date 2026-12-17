@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" noindex>
+  <script is:inline slot="head">
+    if (location.pathname.startsWith('/games/')) location.replace('/games');
+  </script>
+  <div class="page-container">
+    <h1>404 - Page not found</h1>
+    You seem so lost, maybe you want to{' '}
+    <a href="/" class="link">
+      go back home
+    </a>
+    .
+  </div>
+</BaseLayout>

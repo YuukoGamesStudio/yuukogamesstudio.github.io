@@ -1,0 +1,73 @@
+---
+import Img from '../components/ui/Img.astro';
+import { PACKS } from '../data/packs';
+import { SITE } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const names = new Intl.ListFormat('en').format(PACKS.map(({ name }) => name));
+---
+
+<BaseLayout title="Assets" description={`Assets for game developers made by ${SITE.studio}: ${names}.`}>
+  <div class="page-container">
+    <h1>ASSETS</h1>
+    <p>
+      Yuuko Games wants to contribute to the world of game development by providing high-quality games and assets for
+      the community. We believe that everyone should have access to the best possible game development experience, and
+      we are committed to making that a reality.
+    </p>
+
+    <div class="grid">
+      {PACKS.map(({ name, description, image, author, url }) => (
+        <a href={url} class="pack">
+          <Img src={image} alt={name} variant="pack" class="image" priority />
+          <h2>{name}</h2>
+          <p>{description}</p>
+          <p class="author">By {author}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style lang="scss">
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin: 5rem 0;
+  }
+
+  .pack {
+    display: flex;
+    flex-direction: column;
+    width: min-content;
+    margin-bottom: 2rem;
+    text-decoration: none;
+    color: white;
+    transition: filter 0.2s ease-in-out;
+
+    &:hover {
+      filter: brightness(1.2);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0;
+    }
+
+    p {
+      margin: 0 0 2px;
+    }
+  }
+
+  .image {
+    width: 300px;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  .author {
+    font-size: 0.8rem;
+    color: rgb(151, 151, 151);
+  }
+</style>
