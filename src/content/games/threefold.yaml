@@ -1,0 +1,24 @@
+order: 2
+name: 'Threefold'
+url: https://yuukogames.itch.io/threefold
+genre: 'Match-3 Sorting Puzzle'
+releaseDate: 2026-09-27
+platforms: [Itch.io, Android, Windows, Web Browser]
+controls: [Mobile, Mouse]
+description:
+  - '<b>Match three, peel back the layers, beat the clock.</b>'
+  - '<b>Threefold</b> is a sorting puzzle about tidy shelves and messy piles. Drag the little pixel-art characters between floating islands. When a shelf holds three of the same kind, they pop, and the layer stacked behind them slides forward. Clear every layer before time runs out.'
+  - "It's easy to pick up. Then the islands start locking, the shelves start moving, and apples start rotting."
+  - '<b>5,000 stages</b>, each one built from its number, so every player gets the same board. New mechanics keep arriving all the way to stage 190: crates, coins, rotting apples, wrapped parcels, bonded pairs, carousel rows, locks, fragile shelves, move budgets and more.'
+  - 'Spend your coins on <b>Jokers</b> like Frozen, Clone, Hint, Lightning and Extra Life, and level up to earn chests with outfits and tools. Dress your hero with <b>181 garments</b> in the Dressing Room and find one of <b>12 tools</b> that give passive bonuses.'
+  - 'Available in English, Spanish and Catalan. Plays offline. No ads, no in-app purchases, no account.'
+cover: ../../assets/games/threefold/portada.webp
+logo: ../../assets/games/threefold/logo.webp
+background: ../../assets/games/threefold/background.webp
+screenshots:
+  - image: ../../assets/games/threefold/screenshots/mainmenu.webp
+    alt: 'Main menu with a pixel-art hero standing next to a campfire in a forest, with a Play button and the Jokers bar below'
+  - image: ../../assets/games/threefold/screenshots/ingame.webp
+    alt: 'A stage in progress: a grid of shelves filled with pixel-art characters over a starry purple sky, a countdown timer on top and locked islands'
+  - image: ../../assets/games/threefold/screenshots/outfit.webp
+    alt: 'The Dressing Room, where the hero can be customised with skins, hair, shirts, pants and other garments'
