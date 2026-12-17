@@ -39,7 +39,7 @@ The site is built with [Astro](https://astro.build) as fully static pages, with 
 
 ## Adding a game
 
-1. Add the `.webp` cover (21:9), logo, background and screenshots under `src/assets/games/<id>/`, and the trailer, if there is one, under `public/assets/videos/`.
+1. Add the `.webp` cover (21:9), logo, background and screenshots under `src/assets/games/<id>/`, and the trailer, if there is one, under `public/assets/videos/` (H.264, because HEVC does not play in every browser).
 2. Add `src/content/games/<id>.yaml` (the file name is the URL id) with image paths relative to it (`../../assets/games/<id>/...`). `order` sets the position in the list, and the first game is the featured one on the home page.
 3. If a game changes its id, add the old one to `src/data/redirects.ts` so that old links still work.
 
