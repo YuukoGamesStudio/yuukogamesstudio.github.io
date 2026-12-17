@@ -1,34 +1,34 @@
 <div class="page-container">
-  <h1>GAMES</h1>
-  @for (game of games; track $index) {
-    <div (mouseenter)="toggleHover(game.id)" (mouseleave)="toggleHover(null)">
-      <a [href]="'games/' + game.id" class="game" aria-label="Games">
-        <img
-          unpic
-          [style.display]="currentHover !== game.id || !game.video.shortVideo ? 'block' : 'none'"
-          [src]="game.images.logo"
-          class="game-logo"
-          alt="Game logo image"
-        />
-        @if (game.video.shortVideo) {
-          <video
-            [style.display]="currentHover === game.id ? 'block' : 'none'"
-            [src]="game.video.shortVideo"
+  <div class="games" [style.--count]="games.length">
+    <h1 class="title">GAMES</h1>
+    @for (game of games; track $index) {
+      <div (mouseenter)="toggleHover(game.id)" (mouseleave)="toggleHover(null)">
+        <a [href]="'games/' + game.id" class="game" aria-label="Games">
+          <img
+            unpic
+            [style.display]="currentHover !== game.id || !game.video.shortVideo ? 'block' : 'none'"
+            [src]="game.images.logo"
             class="game-logo"
-            alt="Game logo video"
-            [muted]="'muted'"
-            loop
-            autoplay
-          ></video>
-        }
-        @if (currentHover === game.id) {
-          <div class="overlay">
-            <span class="game-text">{{ game.name }}</span>
-          </div>
-        }
-      </a>
-    </div>
-  }
-
-  <p class="more">And more to come...</p>
+            alt="Game logo image"
+          />
+          @if (game.video.shortVideo) {
+            <video
+              [style.display]="currentHover === game.id ? 'block' : 'none'"
+              [src]="game.video.shortVideo"
+              class="game-logo"
+              alt="Game logo video"
+              [muted]="'muted'"
+              loop
+              autoplay
+            ></video>
+          }
+          @if (currentHover === game.id) {
+            <div class="overlay">
+              <span class="game-text">{{ game.name }}</span>
+            </div>
+          }
+        </a>
+      </div>
+    }
+  </div>
 </div>

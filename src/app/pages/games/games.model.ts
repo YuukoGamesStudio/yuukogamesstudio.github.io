@@ -70,6 +70,73 @@ export interface Game {
 
 export const GAMES: Game[] = [
   {
+    id: 'nook-and-cranny',
+    name: 'Nook & Cranny',
+    description:
+      '<b>Turn, peek and find.</b><br><br>' +
+      "<b>Nook & Cranny</b> is a hidden object game set in little 3D rooms. Turn each one around, open the drawers and peek into the corners: what you're looking for is in there, just not always in plain sight. There's no timer, so take your time.<br><br>" +
+      "<b>Three ways to search.</b> Find the objects on the list, spot what isn't where it belongs, or follow clues that describe each object without naming it.<br><br>" +
+      "<b>100 levels in ten places</b>, from the kitchen at home to the street market. Once you finish them, <b>Endless mode</b> opens, with the same levels for everyone: compare your level 37 with a friend's.<br><br>" +
+      'Make <b>a nook of your own</b>: decorate the room, dress up your character, adopt a pet and fill the album with all <b>137 objects</b> in the game.<br><br>' +
+      'Available in English, Spanish and Catalan, with extra large text, colour blindness modes, reduced motion and optional vibration. No ads and no real-money purchases.',
+    redirectLinks: [],
+    extraInfo: {
+      title: 'Nook & Cranny',
+      genre: 'Hidden Object Puzzle',
+      developer: 'Yuuko Games Studio',
+      publisher: 'Yuuko Games Studio',
+      production: 'Yuuko Games Studio',
+      releaseDate: new Date('2026-12-17'),
+      platforms: [Platform.ItchIo, Platform.Android, Platform.Browser],
+      controls: [Control.Mobile, Control.Mouse],
+    },
+    images: {
+      logo: 'assets/img/games/nook-and-cranny/portada.webp',
+      logoTransparent: 'assets/img/games/nook-and-cranny/logo.webp',
+      background: 'assets/img/games/nook-and-cranny/background.webp',
+      screenshots: [
+        {
+          url: 'assets/img/games/nook-and-cranny/screenshots/main-menu.webp',
+          alt: 'Main menu with a decorated 3D room, a character and a white pet, and the buttons to play, dress up, decorate and shop below',
+        },
+        {
+          url: 'assets/img/games/nook-and-cranny/screenshots/street-market.webp',
+          alt: 'A street market diorama with striped awnings, stalls and crates, and the list of objects to find below',
+        },
+        {
+          url: 'assets/img/games/nook-and-cranny/screenshots/library.webp',
+          alt: 'A library diorama with a lit fireplace and a red armchair, in a level about finding what is out of place',
+        },
+        {
+          url: 'assets/img/games/nook-and-cranny/screenshots/sewing-workshop.webp',
+          alt: 'A sewing workshop diorama with a mirror and a counter, in a level where each clue describes an object',
+        },
+        {
+          url: 'assets/img/games/nook-and-cranny/screenshots/beach.webp',
+          alt: 'A beach diorama with palm trees and a rowing boat, and the list of objects to find below',
+        },
+        {
+          url: 'assets/img/games/nook-and-cranny/screenshots/album.webp',
+          alt: 'The album, with the objects found in the first chapter and a few still to discover',
+        },
+      ],
+    },
+    video: {},
+    externalLink: 'https://aleixferre.itch.io/nook-and-cranny',
+    otherLinks: [
+      {
+        text: 'Itch.io',
+        url: 'https://aleixferre.itch.io/nook-and-cranny',
+        imageUrl: 'assets/img/socials/itch-io.svg',
+      },
+      {
+        text: 'Website',
+        url: 'https://www.yuukogames.com/games/nook-and-cranny',
+        imageUrl: 'assets/img/socials/website.svg',
+      },
+    ],
+  },
+  {
     id: 'threefold',
     name: 'Threefold',
     description:
