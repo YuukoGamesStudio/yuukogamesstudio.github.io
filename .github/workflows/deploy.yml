@@ -26,8 +26,11 @@ jobs:
       - run: bun run lint
       - run: bun run test
       - run: bun run build
-      - name: Check that the custom domain is in the build
-        run: grep -qx 'www.yuukogames.com' dist/CNAME
+      - name: Upload the site for GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   deploy:
     name: Publish to GitHub Pages
@@ -36,39 +39,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: write
       pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     # One deploy at a time, and a new push never cuts one in half.
     concurrency:
       group: deploy
       cancel-in-progress: false
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
-      - name: Build and push to gh-pages
-        run: |
-          gh auth setup-git
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          bun run deploy
-      # GitHub does not start a Pages build when a workflow pushes to the branch, so it is requested here.
-      - name: Publish and wait until the site is live
-        run: |
-          commit=$(gh api "repos/$GITHUB_REPOSITORY/branches/gh-pages" --jq .commit.sha)
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
-          for _ in $(seq 60); do
-            sleep 10
-            build=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.status + " " + .commit')
-            echo "$build"
-            case "$build" in
-              "built $commit") exit 0 ;;
-              errored*) exit 1 ;;
-            esac
-          done
-          echo "The site was not published in time" && exit 1
+      # Publishes the build from the check job and waits until the site is live.
+      - id: deployment
+        uses: actions/deploy-pages@v5
