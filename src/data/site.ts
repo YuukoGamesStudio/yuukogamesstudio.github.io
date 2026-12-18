@@ -20,6 +20,8 @@ export const SITE = {
     'the forbidden door',
   ],
   image: '/assets/img/logo.webp',
+  /** Link preview image (1200x630, opaque): the logo's white lettering vanishes on the white that previews put behind transparency. */
+  ogImage: '/assets/img/og-image.png',
   themeColor: '#bc2e18',
   analyticsKey: 'rhMRYL1eYAo421riBJcb8g',
   email: 'yuukostudio@gmail.com',
