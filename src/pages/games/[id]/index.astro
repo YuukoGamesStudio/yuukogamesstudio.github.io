@@ -88,6 +88,12 @@ const background = await backgroundImage(game.background);
     justify-content: space-between;
     align-items: stretch;
     margin-bottom: 2rem;
+
+    // On a phone the logo takes the whole width and the buttons go under it.
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
   }
 
   .logo {
@@ -97,12 +103,26 @@ const background = await backgroundImage(game.background);
     height: auto;
     object-fit: contain;
     object-position: left;
+
+    @media screen and (max-width: 768px) {
+      width: 100%;
+      margin: 0 auto;
+      object-position: center;
+    }
   }
 
   .links {
     display: flex;
     flex-direction: column;
     gap: 12px;
+
+    @media screen and (max-width: 768px) {
+      flex-direction: row;
+
+      .button {
+        padding: 0.75rem 1rem;
+      }
+    }
   }
 
   .button {
