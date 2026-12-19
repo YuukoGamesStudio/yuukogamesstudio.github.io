@@ -11,17 +11,9 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
-  /** The page and the footer fill exactly one screen. */
-  oneScreen?: boolean;
 }
 
-const {
-  title: pageTitle,
-  description = SITE.description,
-  image = SITE.ogImage,
-  noindex = false,
-  oneScreen = false,
-} = Astro.props;
+const { title: pageTitle, description = SITE.description, image = SITE.ogImage, noindex = false } = Astro.props;
 
 const title = pageTitle ? `${pageTitle} - ${SITE.name}` : SITE.title;
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -57,7 +49,7 @@ const imageUrl = new URL(image, Astro.site).href;
   </head>
   <body>
     <Header />
-    <main class:list={['main', { 'one-screen': oneScreen }]}>
+    <main class="main">
       <slot />
     </main>
     <Footer />
@@ -70,9 +62,5 @@ const imageUrl = new URL(image, Astro.site).href;
     display: flow-root;
     min-height: 90vh;
     position: relative;
-
-    &.one-screen {
-      min-height: calc(100dvh - var(--footer-height));
-    }
   }
 </style>

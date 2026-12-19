@@ -10,17 +10,21 @@ const people = new Intl.ListFormat('en').format(MEMBERS.map(({ name, job }) => `
 <BaseLayout title="Our Team" description={`The team behind ${SITE.studio}: ${people}.`}>
   <div class="page-container">
     <h1>OUR TEAM</h1>
-    {[MEMBERS, PETS].map((group) => (
-      <div class="grid">
-        {group.map(({ name, job, picture }) => (
-          <div class="member">
-            <Img src={picture} alt="" variant="portrait" class="picture" priority />
-            <p class="name">{name}</p>
-            <p class="job">{job}</p>
-          </div>
-        ))}
-      </div>
-    ))}
+    <div class="grid">
+      {[...MEMBERS, ...PETS].map(({ name, job, picture }) => (
+        <div class="member">
+          <Img src={picture} alt="" variant="portrait" class="picture" priority />
+          <p class="name">{name}</p>
+          <p class="job">{job}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="intro">
+      Yuuko Games is a small independent studio: a game designer and programmer and a 2D and 3D artist who love making
+      games together. Aiko and Yuumi keep us company while we work, and they are always happy to test a new idea. We are
+      always glad to meet people who share our passion, so feel free to say hello.
+    </p>
   </div>
 </BaseLayout>
 

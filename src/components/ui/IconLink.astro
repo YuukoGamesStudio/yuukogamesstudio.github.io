@@ -3,14 +3,20 @@ interface Props {
   href: string;
   icon: string;
   text: string;
+  /** Lazy by default: most icon links sit below the fold (footer, press kit). */
+  loading?: 'lazy' | 'eager';
+  /** Show only the icon; the text appears as a tooltip on hover and keyboard focus. */
+  iconOnly?: boolean;
 }
 
-const { href, icon, text } = Astro.props;
+const { href, icon, text, loading = 'lazy', iconOnly = false } = Astro.props;
 ---
 
-<a href={href} class="icon-link" aria-label={`Visit ${text}`}>
-  <img src={icon} alt="" width="16" height="16" class="icon" />
-  <span>{text}</span>
+<a href={href} class:list={['icon-link', { 'icon-only': iconOnly }]} aria-label={`Visit ${text}`}>
+  <img src={icon} alt="" width="16" height="16" class="icon" loading={loading} decoding="async" />
+  <span class="text" aria-hidden={iconOnly ? 'true' : undefined}>
+    {text}
+  </span>
 </a>
 
 <style lang="scss">
@@ -30,5 +36,41 @@ const { href, icon, text } = Astro.props;
   .icon {
     width: 1rem;
     height: auto;
+  }
+
+  .icon-only {
+    position: relative;
+    padding: 0.25rem;
+
+    .icon {
+      width: 1.5rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .text {
+      position: absolute;
+      bottom: calc(100% + 0.25rem);
+      left: 50%;
+      translate: -50% 0;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      background-color: black;
+      color: white;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    &:hover .icon,
+    &:focus-visible .icon {
+      opacity: 0.7;
+    }
+
+    &:hover .text,
+    &:focus-visible .text {
+      opacity: 1;
+    }
   }
 </style>

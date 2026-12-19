@@ -3,7 +3,6 @@
   --brand-color-secondary: #922413;
   --background-color: #0f1112;
   --footer-color: #171a1c;
-  --footer-height: 284px;
   --page-margin: max(10px, calc((100% - 500px) / 4));
 }
 
@@ -19,6 +18,16 @@ body {
   box-sizing: border-box;
   width: 100%;
   padding: 120px var(--page-margin) 0;
+}
+
+// A page's intro text, placed under its main content as a section of its own.
+.intro {
+  max-width: 70ch;
+  margin: 2rem 0 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 1.1rem;
+  line-height: 1.6;
 }
 
 .link {
