@@ -13,12 +13,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const {
-  title: pageTitle,
-  description = SITE.description,
-  image = SITE.ogImage,
-  noindex = false,
-} = Astro.props;
+const { title: pageTitle, description = SITE.description, image = SITE.ogImage, noindex = false } = Astro.props;
 
 const title = pageTitle ? `${pageTitle} - ${SITE.name}` : SITE.title;
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;

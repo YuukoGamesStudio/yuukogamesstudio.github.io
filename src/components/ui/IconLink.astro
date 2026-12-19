@@ -14,7 +14,9 @@ const { href, icon, text, loading = 'lazy', iconOnly = false } = Astro.props;
 
 <a href={href} class:list={['icon-link', { 'icon-only': iconOnly }]} aria-label={`Visit ${text}`}>
   <img src={icon} alt="" width="16" height="16" class="icon" loading={loading} decoding="async" />
-  <span class="text" aria-hidden={iconOnly ? 'true' : undefined}>{text}</span>
+  <span class="text" aria-hidden={iconOnly ? 'true' : undefined}>
+    {text}
+  </span>
 </a>
 
 <style lang="scss">
