@@ -10,17 +10,15 @@ const people = new Intl.ListFormat('en').format(MEMBERS.map(({ name, job }) => `
 <BaseLayout title="Our Team" description={`The team behind ${SITE.studio}: ${people}.`}>
   <div class="page-container">
     <h1>OUR TEAM</h1>
-    {[MEMBERS, PETS].map((group) => (
-      <div class="grid">
-        {group.map(({ name, job, picture }) => (
-          <div class="member">
-            <Img src={picture} alt="" variant="portrait" class="picture" priority />
-            <p class="name">{name}</p>
-            <p class="job">{job}</p>
-          </div>
-        ))}
-      </div>
-    ))}
+    <div class="grid">
+      {[...MEMBERS, ...PETS].map(({ name, job, picture }) => (
+        <div class="member">
+          <Img src={picture} alt="" variant="portrait" class="picture" priority />
+          <p class="name">{name}</p>
+          <p class="job">{job}</p>
+        </div>
+      ))}
+    </div>
   </div>
 </BaseLayout>
 
