@@ -3,13 +3,15 @@ interface Props {
   href: string;
   icon: string;
   text: string;
+  /** Lazy by default: most icon links sit below the fold (footer, press kit). */
+  loading?: 'lazy' | 'eager';
 }
 
-const { href, icon, text } = Astro.props;
+const { href, icon, text, loading = 'lazy' } = Astro.props;
 ---
 
 <a href={href} class="icon-link" aria-label={`Visit ${text}`}>
-  <img src={icon} alt="" width="16" height="16" class="icon" />
+  <img src={icon} alt="" width="16" height="16" class="icon" loading={loading} decoding="async" />
   <span>{text}</span>
 </a>
 
