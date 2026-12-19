@@ -10,11 +10,6 @@ const names = new Intl.ListFormat('en').format(PACKS.map(({ name }) => name));
 <BaseLayout title="Assets" description={`Assets for game developers made by ${SITE.studio}: ${names}.`}>
   <div class="page-container">
     <h1>ASSETS</h1>
-    <p>
-      Yuuko Games wants to contribute to the world of game development by providing high-quality games and assets for
-      the community. We believe that everyone should have access to the best possible game development experience, and
-      we are committed to making that a reality.
-    </p>
 
     <div class="grid">
       {PACKS.map(({ name, description, image, author, url }) => (
@@ -26,6 +21,12 @@ const names = new Intl.ListFormat('en').format(PACKS.map(({ name }) => name));
         </a>
       ))}
     </div>
+
+    <p class="intro">
+      Yuuko Games wants to contribute to the world of game development by providing high-quality games and assets for
+      the community. We believe that everyone should have access to the best possible game development experience, and
+      we are committed to making that a reality.
+    </p>
   </div>
 </BaseLayout>
 
@@ -34,7 +35,7 @@ const names = new Intl.ListFormat('en').format(PACKS.map(({ name }) => name));
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    margin: 5rem 0;
+    margin: 1rem 0;
   }
 
   .pack {
