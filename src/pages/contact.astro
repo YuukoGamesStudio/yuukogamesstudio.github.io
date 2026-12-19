@@ -18,11 +18,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
 
     <div class="columns">
-      <div class="socials">
+      <div>
         <h2>Follow us on socials</h2>
-        {SOCIALS.map(({ text, icon, url }) => (
-          <IconLink href={url} icon={icon} text={text} loading="eager" />
-        ))}
+        <div class="socials">
+          {SOCIALS.map(({ text, icon, url }) => (
+            <IconLink href={url} icon={icon} text={text} loading="eager" iconOnly />
+          ))}
+        </div>
       </div>
 
       <div>
@@ -44,7 +46,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .socials {
     display: flex;
-    flex-direction: column;
     gap: 1rem;
   }
 
