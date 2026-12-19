@@ -19,7 +19,7 @@ import { SOCIALS } from '../data/socials';
 
   <div class="socials">
     {SOCIALS.map(({ text, icon, url }) => (
-      <IconLink href={url} icon={icon} text={text} />
+      <IconLink href={url} icon={icon} text={text} iconOnly />
     ))}
   </div>
 </footer>
@@ -43,7 +43,6 @@ import { SOCIALS } from '../data/socials';
 
   .socials {
     display: flex;
-    flex-direction: column;
     gap: 1rem;
   }
 </style>
