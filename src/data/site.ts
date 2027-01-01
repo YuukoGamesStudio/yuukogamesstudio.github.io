@@ -15,6 +15,7 @@ export const SITE = {
     'puzzle',
     'yuuko games',
     'girona',
+    'fía',
     'nook & cranny',
     'threefold',
     'the forbidden door',

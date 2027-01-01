@@ -1,0 +1,29 @@
+order: 1
+name: 'FÍA'
+url: https://aleixferre.itch.io/fia
+genre: 'First-Person Exploration & Puzzle'
+platforms: [Itch.io, Windows]
+controls: [Keyboard and Mouse, Any Controller]
+description:
+  - '<b>A quiet puzzle game about following a deer.</b>'
+  - 'Wander, climb and drift across four floating islands, one for each season, on your way to the great tree. Follow the deer or stray from the path.'
+  - '<b>Solve puzzles with light.</b> Wake the sleeping antlers and watch the world move: roots grow into bridges, lakes drain, rivers freeze. Each island has its own puzzle, made of water, wind or ice.'
+  - '<b>Look and listen.</b> Nobody tells you the answer, and you can always try again.'
+  - "<b>Find hidden seeds.</b> Each one holds the voice of someone who walked this path before you. Reach the great tree, then find your way back. It won't be the same journey."
+  - 'Best with headphones. It will be available in several languages. Content note: it deals gently with death.'
+cover: ../../assets/games/fia/portada.webp
+logo: ../../assets/games/fia/logo.webp
+background: ../../assets/games/fia/background.webp
+screenshots:
+  - image: ../../assets/games/fia/screenshots/granary-murals.webp
+    alt: 'An old granary in a cave, with a deer and a tree of each season painted on the wall behind its stone arches'
+  - image: ../../assets/games/fia/screenshots/root-bridge.webp
+    alt: 'A bridge of roots over a river, next to a waterfall, with a glowing line of light reaching it across the grass'
+  - image: ../../assets/games/fia/screenshots/summer-lake.webp
+    alt: 'A full lake in the summer island, with a giant lily pad floating next to the arches of an aqueduct'
+  - image: ../../assets/games/fia/screenshots/autumn-wind.webp
+    alt: 'The autumn island, with red trees and leaves carried by a column of wind'
+  - image: ../../assets/games/fia/screenshots/winter-falls.webp
+    alt: 'A river and a waterfall between blue rocks in the winter island'
+  - image: ../../assets/games/fia/screenshots/great-tree.webp
+    alt: 'A white deer with tall antlers standing in the water in front of the great tree'
