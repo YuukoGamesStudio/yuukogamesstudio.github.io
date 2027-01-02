@@ -12,8 +12,8 @@ const names = new Intl.ListFormat('en').format(games.map((game) => game.data.nam
   <div class="page-container">
     <h1>GAMES</h1>
     <div class="games">
-      {games.map((game) => (
-        <GameCard game={game} />
+      {games.map((game, index) => (
+        <GameCard game={game} featured={index === 0} />
       ))}
     </div>
   </div>
@@ -24,7 +24,7 @@ const names = new Intl.ListFormat('en').format(games.map((game) => game.data.nam
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
-    margin: 1rem 0;
+    margin: 1rem 0 4rem;
 
     @media screen and (max-width: 768px) {
       grid-template-columns: 1fr;

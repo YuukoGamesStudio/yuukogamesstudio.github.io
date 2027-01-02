@@ -40,7 +40,8 @@ The site is built with [Astro](https://astro.build) as fully static pages, with 
 
 1. Add the `.webp` cover (21:9), logo, background and screenshots under `src/assets/games/<id>/`, and the trailer, if there is one, under `public/assets/videos/` (H.264, because HEVC does not play in every browser).
 2. Add `src/content/games/<id>.yaml` (the file name is the URL id) with image paths relative to it (`../../assets/games/<id>/...`). `order` sets the position in the list, and the first game is the featured one on the home page.
-3. If a game changes its id, add the old one to `src/data/redirects.ts` so that old links still work.
+3. Optional: files for the press to download. Put the images, `.png` or `.jpg`, under `src/assets/games/<id>/press/` with clear names (`<id>-logo.png`), the videos under `public/assets/videos/`, and list them in `press`. The press kit then shows them with their size and a download link instead of the page's images. `price`, `duration` and `languages` are optional too and only appear there.
+4. If a game changes its id, add the old one to `src/data/redirects.ts` so that old links still work.
 
 Whether a game is shown as "Released" or "Coming soon" is decided when the site is built, so deploy again on release day.
 

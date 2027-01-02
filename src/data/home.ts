@@ -1,5 +1,6 @@
 export const HOME = {
-  trailer: '/assets/videos/the-forbidden-door-trailer.mp4',
+  /** Silent and light cut of the FÍA teaser, which ends before its logo: it would sit under the title. */
+  trailer: '/assets/videos/fia-home.mp4',
   /** Typed one after the other after "We build". */
   phrases: [
     'immersive worlds',

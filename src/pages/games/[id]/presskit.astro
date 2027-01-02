@@ -1,10 +1,12 @@
 ---
+import PressFiles from '../../../components/game/PressFiles.astro';
 import TrailerEmbed from '../../../components/game/TrailerEmbed.astro';
 import IconLink from '../../../components/ui/IconLink.astro';
 import { SITE } from '../../../data/site';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { formatDay } from '../../../lib/dates';
 import { getGamePaths, type Game } from '../../../lib/games';
+import { getPressImages, getPressVideos } from '../../../lib/press';
 import { summarize } from '../../../lib/text';
 
 export const getStaticPaths = getGamePaths;
@@ -20,13 +22,22 @@ const facts = [
   ['Platforms', game.platforms.join(', ')],
   ['Controls', game.controls.join(', ')],
   ['PEGI', game.pegi],
+  ['Price', game.price],
+  ['Duration', game.duration],
+  ['Languages', game.languages?.join(', ')],
   ['Developer', SITE.studio],
   ['Publisher', SITE.studio],
   ['Production', SITE.studio],
   ['Release Date', formatDay(game.releaseDate)],
 ].filter(([, value]) => value);
 
-// Press downloads these, so they are served as they are, without resizing.
+const videos = getPressVideos(id, game.press?.videos);
+const downloads = [
+  { title: 'Screenshots', files: getPressImages(id, game.press?.screenshots) },
+  { title: 'Logos & Art', files: getPressImages(id, game.press?.art) },
+].filter(({ files }) => files.length);
+
+// Without files to download, the images of the page. Press uses these too, so they are served as they are, without resizing.
 const sections = [
   { title: 'Screenshots', images: game.screenshots },
   {
@@ -74,15 +85,26 @@ const sections = [
       </>
     )}
 
-    {sections.map(({ title, images }) => (
+    {videos.length > 0 && <PressFiles files={videos} />}
+
+    {downloads.map(({ title, files }) => (
       <>
         <div class="separator" />
         <h2>{title}</h2>
-        {images.map(({ image, alt }) => (
-          <img src={image.src} width={image.width} height={image.height} class="image" alt={alt} loading="lazy" />
-        ))}
+        <PressFiles files={files} />
       </>
     ))}
+
+    {!game.press &&
+      sections.map(({ title, images }) => (
+        <>
+          <div class="separator" />
+          <h2>{title}</h2>
+          {images.map(({ image, alt }) => (
+            <img src={image.src} width={image.width} height={image.height} class="image" alt={alt} loading="lazy" />
+          ))}
+        </>
+      ))}
 
     <div class="separator"></div>
     <h2>External Links</h2>
