@@ -19,6 +19,18 @@ const PLATFORMS = [
 
 const CONTROLS = ['Keyboard and Mouse', 'Mouse', 'Mobile', 'Any Controller'] as const;
 
+const pressImage = z.object({ name: z.string(), file: z.string(), alt: z.string() });
+
+/** Files for the press to download. The images are in `src/assets/games/<id>/press/`; the videos, in `public/assets/videos/`. */
+const press = z.object({
+  /** `preview` is one of the images. */
+  videos: z
+    .array(pressImage.extend({ width: z.number().int(), height: z.number().int(), preview: z.string() }))
+    .optional(),
+  art: z.array(pressImage).optional(),
+  screenshots: z.array(pressImage).optional(),
+});
+
 const games = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/games' }),
   schema: ({ image }) =>
@@ -40,6 +52,10 @@ const games = defineCollection({
       screenshotsNote: z.string().optional(),
       trailer: z.string().optional(),
       trailerEmbed: z.url().optional(),
+      price: z.string().optional(),
+      duration: z.string().optional(),
+      languages: z.array(z.string()).optional(),
+      press: press.optional(),
     }),
 });
 

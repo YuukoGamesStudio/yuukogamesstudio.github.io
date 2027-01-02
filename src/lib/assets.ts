@@ -11,6 +11,7 @@ export const IMAGE_SIZES = {
   gallery: '33vw',
   portrait: '(max-width: 1000px) 50vw, 25vw',
   pack: '300px',
+  press: '(max-width: 600px) 100vw, 360px',
 };
 
 export type ImageVariant = keyof typeof IMAGE_SIZES;
