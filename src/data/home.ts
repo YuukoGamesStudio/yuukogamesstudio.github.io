@@ -1,14 +1,6 @@
+/** What the home says about the featured game, whose logo and link come from its own file. */
 export const HOME = {
-  /** Silent and light cut of the FÍA teaser, which ends before its logo: it would sit under the title. */
+  /** Silent and light cut of the FÍA teaser, which ends before its logo: the page already shows it. */
   trailer: '/assets/videos/fia-home.mp4',
-  /** Typed one after the other after "We build". */
-  phrases: [
-    'immersive worlds',
-    'stories worth telling',
-    'experiences, not products',
-    'an atmosphere you can feel',
-    'games worth your time',
-  ],
-  /** Shown instead of the phrases while the video is paused. */
-  pausedPhrase: 'videogames for you',
+  tagline: 'A quiet puzzle game about following a deer',
 };

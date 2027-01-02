@@ -1,16 +1,11 @@
-import { TypedText } from './typed-text';
-
-/** The button pauses the background video, and the typed text follows the video. */
+/** The button pauses the background video. */
 const video = document.querySelector<HTMLVideoElement>('[data-home-video]');
 const button = document.querySelector<HTMLButtonElement>('[data-home-video-toggle]');
-const typedText = document.querySelector<TypedText>('typed-text');
 
 if (video && button) {
   const update = () => {
     button.toggleAttribute('data-paused', video.paused);
     button.setAttribute('aria-label', video.paused ? 'Play the video' : 'Pause the video');
-    if (video.paused) typedText?.stop();
-    else typedText?.start();
   };
 
   video.addEventListener('play', update);

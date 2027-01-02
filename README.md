@@ -2,7 +2,7 @@
 
 This is the source code for the website of our game studio, [www.yuukogames.com](https://www.yuukogames.com). It shows our games (each one with its own page and presskit), our assets, the team and how to contact us.
 
-The site is built with [Astro](https://astro.build) as fully static pages, with SCSS styles and a few small client scripts (home video, typed text, game trailers and the gallery lightbox).
+The site is built with [Astro](https://astro.build) as fully static pages, with SCSS styles and a few small client scripts (home video, game trailers and the gallery lightbox).
 
 ## Requirements
 
