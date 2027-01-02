@@ -7,6 +7,7 @@ export const IMAGE_WIDTHS = [320, 480, 640, 960, 1280, 1920];
 /** Space each kind of image takes on the page, for the browser to choose a file. */
 export const IMAGE_SIZES = {
   cover: '(max-width: 768px) 100vw, 40vw',
+  coverFeatured: '(max-width: 768px) 100vw, 80vw',
   logo: '(max-width: 1000px) 50vw, 500px',
   gallery: '33vw',
   portrait: '(max-width: 1000px) 50vw, 25vw',

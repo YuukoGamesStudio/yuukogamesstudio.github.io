@@ -4,13 +4,16 @@ import type { Game } from '../../lib/games';
 
 interface Props {
   game: Game;
+  /** The card takes a whole row of the grid. */
+  featured?: boolean;
 }
 
+const { featured = false } = Astro.props;
 const { id, data: game } = Astro.props.game;
 ---
 
-<a href={`/games/${id}`} class="game" data-game-card>
-  <Img src={game.cover} alt={game.name} variant="cover" class="cover" priority />
+<a href={`/games/${id}`} class:list={['game', { featured }]} data-game-card>
+  <Img src={game.cover} alt={game.name} variant={featured ? 'coverFeatured' : 'cover'} class="cover" priority />
   {game.trailer && (
     <video src={game.trailer} class="trailer" preload="none" muted loop playsinline aria-hidden="true" />
   )}
@@ -31,6 +34,10 @@ const { id, data: game } = Astro.props.game;
     aspect-ratio: 21 / 9;
     border-radius: 12px;
     overflow: hidden;
+  }
+
+  .featured {
+    grid-column: 1 / -1;
   }
 
   .cover,
