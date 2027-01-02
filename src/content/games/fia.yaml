@@ -4,13 +4,17 @@ url: https://aleixferre.itch.io/fia
 genre: 'First-Person Exploration & Puzzle'
 platforms: [Itch.io, Windows]
 controls: [Keyboard and Mouse, Any Controller]
+releaseDate: 2027-01-02
+price: Free
+duration: About an hour
+languages: [English, Spanish, Catalan, French, Italian, Portuguese (Brazil)]
 description:
   - '<b>A quiet puzzle game about following a deer.</b>'
   - 'Wander, climb and drift across four floating islands, one for each season, on your way to the great tree. Follow the deer or stray from the path.'
   - '<b>Solve puzzles with light.</b> Wake the sleeping antlers and watch the world move: roots grow into bridges, lakes drain, rivers freeze. Each island has its own puzzle, made of water, wind or ice.'
   - '<b>Look and listen.</b> Nobody tells you the answer, and you can always try again.'
   - "<b>Find hidden seeds.</b> Each one holds the voice of someone who walked this path before you. Reach the great tree, then find your way back. It won't be the same journey."
-  - 'Best with headphones. It will be available in English, Spanish, Catalan, French, Italian and Portuguese (Brazil). Content note: it deals gently with death.'
+  - 'Best with headphones. Available in English, Spanish, Catalan, French, Italian and Portuguese (Brazil). Content note: it deals gently with death.'
 cover: ../../assets/games/fia/portada.webp
 logo: ../../assets/games/fia/logo.webp
 background: ../../assets/games/fia/background.webp
@@ -27,3 +31,59 @@ screenshots:
     alt: 'A river and a waterfall between blue rocks in the winter island'
   - image: ../../assets/games/fia/screenshots/great-tree.webp
     alt: 'A white deer with tall antlers standing in the water in front of the great tree'
+trailerEmbed: https://www.youtube.com/embed/7jyjaClL9GE
+press:
+  videos:
+    - name: Teaser
+      file: fia-teaser-1080p.mp4
+      width: 1920
+      height: 1080
+      preview: fia-key-art-4k.jpg
+      alt: 'The FÍA logo between the antlers of a deer, in front of the great tree'
+    - name: Vertical teaser
+      file: fia-teaser-vertical-1080p.mp4
+      width: 1080
+      height: 1920
+      preview: fia-vertical-cover.jpg
+      alt: 'The FÍA logo over a white deer that looks at you, in front of the great tree'
+  screenshots:
+    - name: The deer
+      file: fia-screenshot-spring-deer.jpg
+      alt: 'A spotted deer waiting on a path of the spring island, next to a waterfall and a stone arch'
+    - name: Root bridge
+      file: fia-screenshot-root-bridge.jpg
+      alt: 'A bridge of roots over a river, next to a waterfall, with two glowing roots reaching it across the grass'
+    - name: Summer lake
+      file: fia-screenshot-summer-lake.jpg
+      alt: 'A full lake in the summer island, with a giant lily pad floating next to the arches of an aqueduct'
+    - name: Autumn wind
+      file: fia-screenshot-autumn-wind.jpg
+      alt: 'The autumn island, with a column of wind carrying red leaves up a wall of rock'
+    - name: Winter river
+      file: fia-screenshot-winter-river.jpg
+      alt: 'A river and a waterfall between blue rocks in the winter island'
+    - name: The great tree
+      file: fia-screenshot-great-tree.jpg
+      alt: 'A white deer with tall antlers standing in the water in front of the great tree'
+  art:
+    - name: Logo, transparent
+      file: fia-logo.png
+      alt: 'FÍA in white letters, with the accent in amber'
+    - name: Icon
+      file: fia-icon.png
+      alt: 'The letter Í in white, with the accent in amber, on a dark background'
+    - name: Cover
+      file: fia-cover.png
+      alt: 'The FÍA logo between the antlers of a deer, in front of the great tree'
+    - name: Key art, 21:9
+      file: fia-key-art-21x9.png
+      alt: 'The FÍA logo between the antlers of a deer, in front of the great tree, with ruins on the horizon'
+    - name: Key art, 4K
+      file: fia-key-art-4k.jpg
+      alt: 'The FÍA logo between the antlers of a deer, in front of the great tree'
+    - name: Vertical cover
+      file: fia-vertical-cover.jpg
+      alt: 'The FÍA logo over a white deer that looks at you, in front of the great tree'
+    - name: Social media image
+      file: fia-social-1200x630.png
+      alt: 'The FÍA logo between the antlers of a deer, in front of the great tree, with ruins on the horizon'
